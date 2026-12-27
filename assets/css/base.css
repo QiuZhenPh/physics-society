@@ -683,6 +683,23 @@ body.menu-open .menu-toggle span:nth-child(3) {
   font-size: 13px;
   line-height: 1.95;
 }
+.footer-col .muted-line .footer-repo {
+  display: inline;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.footer-col .muted-line .footer-repo:hover {
+  color: var(--gold);
+  transform: none;
+}
+.footer-col .muted-line .footer-repo__tail {
+  white-space: nowrap;
+}
 .footer-constants {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
