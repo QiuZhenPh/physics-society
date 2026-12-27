@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>笔记馆 · 物理求真学会</title>
+  <meta name="description" content="物理求真学会笔记馆：按力学、电磁学、光学、热学与统计物理、理论物理分类，展示会员手写原稿与整理原文。">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/notes.css">
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}#notesSkeleton{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="物理求真学会 · 首页">
+        <span class="brand-text">
+          <span class="brand-name">物理求真学会</span>
+          <span class="brand-sub">PHYSICS TRUTH-SEEKING SOCIETY</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-link" href="index.html"><span class="n">01</span>首页</a>
+        <a class="nav-link is-active" href="notes.html" aria-current="page"><span class="n">02</span>笔记馆</a>
+        <a class="nav-link" href="activities.html"><span class="n">03</span>活动纪事</a>
+        <a class="nav-link" href="charter.html"><span class="n">04</span>章程</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-cta" href="notes.html">读笔记 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__label">MENU / 导航</div>
+    <nav class="mobile-menu__list" aria-label="移动端导航">
+      <a class="mobile-menu__link" href="index.html"><span class="n">01</span>首页</a>
+      <a class="mobile-menu__link is-active" href="notes.html"><span class="n">02</span>笔记馆</a>
+      <a class="mobile-menu__link" href="activities.html"><span class="n">03</span>活动纪事</a>
+      <a class="mobile-menu__link" href="charter.html"><span class="n">04</span>章程</a>
+    </nav>
+    <div class="mobile-menu__foot">物理求真学会 · 隶属求真学会<br>会长：王新博 · 格物穷理，求真求新</div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero__inner">
+        <div class="page-hero__top">
+          <span class="eyebrow">02 / NOTES · 笔记馆</span>
+          <span class="sticker sticker--ghost">OPEN ARCHIVE · 全部开放阅读</span>
+        </div>
+        <div class="page-hero__ghost" aria-hidden="true">NOTES</div>
+        <h1 class="page-hero__title">笔记馆<span class="accent">。</span></h1>
+        <p class="page-hero__lead">每一份笔记独立编号，按「关于笔记 / 原稿影像 / 原文整理」分栏阅读。可按物理方向筛选，也可以直接搜索标题、作者或关键词。</p>
+        <div class="page-hero__stats">
+          <span class="page-stat"><b>06</b> 篇笔记</span>
+          <span class="page-stat"><b>05</b> 个方向</span>
+          <span class="page-stat"><b>19</b> 页手稿原稿</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="notes-toolbar">
+      <div class="wrap toolbar-inner">
+        <div class="filter-chips" id="filterChips" role="group" aria-label="按物理方向筛选笔记"></div>
+        <div class="search-box">
+          <label class="sr-only" for="noteSearch">搜索笔记</label>
+          <input id="noteSearch" type="search" placeholder="搜索标题 / 作者 / 关键词…" autocomplete="off" spellcheck="false">
+          <svg class="search-box__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5"></circle>
+            <path d="M13 13l4 4" stroke-linecap="round"></path>
+          </svg>
+          <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="notes-main">
+      <div class="wrap">
+        <div class="notes-result">
+          <span id="resultCount">正在加载笔记…</span>
+          <span class="hint" id="resultHint">按编号排序 · 点击卡片进入阅读</span>
+        </div>
+
+        <div class="notes-skeleton" id="notesSkeleton" aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div class="notes-grid" id="notesGrid" hidden></div>
+
+        <div class="notes-empty" id="notesEmpty" role="status">
+          <div class="notes-empty__icon" aria-hidden="true">∅</div>
+          <h3>没有找到这份笔记</h3>
+          <p>换一个关键词试试，或者回到「全部」看看现有的六份笔记。</p>
+          <button type="button" class="btn btn--gold" id="emptyReset">重置筛选 <span class="arr">↺</span></button>
+        </div>
+
+        <div class="notes-load-fail" id="notesFail" role="status">
+          <strong>笔记列表暂时没有加载出来</strong>
+          可以刷新页面重试，或直接打开统一展示页阅读笔记：<br>
+          <a href="note.html?note=elasticity-continuum-mechanics" style="color:var(--gold);text-decoration:underline">NO.01 弹性体力学问题</a> ·
+          <a href="note.html?note=variational-principle-relativity" style="color:var(--gold);text-decoration:underline">NO.06 变分原理、相对论作用量与一维反演</a>
+        </div>
+
+        <noscript>
+          <div class="notes-load-fail is-show" style="margin-top:20px">
+            <strong>当前浏览器未启用 JavaScript，下面是全部笔记的直接链接：</strong>
+            <a href="note.html?note=elasticity-continuum-mechanics">NO.01 弹性体力学问题（晶晶）</a> ·
+            <a href="note.html?note=coaxial-skin-effect">NO.02 同轴电缆的趋肤效应与衰减常数（Zero）</a> ·
+            <a href="note.html?note=optics-phase-function">NO.03 光学——关于相位函数（Xx）</a> ·
+            <a href="note.html?note=charged-line-equipotential">NO.04 均匀带电直线的电势与共焦椭圆等势线（Xx）</a> ·
+            <a href="note.html?note=boltzmann-entropy-chemical-equilibrium">NO.05 玻尔兹曼熵的统计推导、理想气体热力学量与化学平衡（杨双赫）</a> ·
+            <a href="note.html?note=variational-principle-relativity">NO.06 电磁场变分原理、相对论作用量与一维运动的反演问题（王新博）</a>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="物理求真学会 · 首页">
+            <span class="brand-text">
+              <span class="brand-name">物理求真学会</span>
+              <span class="brand-sub">PHYSICS TRUTH-SEEKING SOCIETY</span>
+            </span>
+          </a>
+          <p class="footer-desc">物理求真学会隶属于求真学会，在河南省实验中学开展活动。会长：王新博。以写文章为日常，求真，也求新。</p>
+        </div>
+        <div class="footer-col">
+          <h4>EXPLORE / 逛逛</h4>
+          <ul>
+            <li><a href="index.html">首页 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="notes.html">笔记馆 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="activities.html">活动纪事 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="charter.html">学会章程 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>CONTACT / 联络</h4>
+          <p class="muted-line">联系方式：待补充<br>笔记投稿与活动合作：待补充<br>河南省实验中学 · 物理求真学会</p>
+        </div>
+      </div>
+      <div class="footer-constants">
+        <span>CONSTANTS</span> · c = 2.997 924 58 × 10⁸ m/s · h = 6.626 070 15 × 10⁻³⁴ J·s · k<sub>B</sub> = 1.380 649 × 10⁻²³ J/K · e = 1.602 176 634 × 10⁻¹⁹ C · N<sub>A</sub> = 6.022 140 76 × 10²³ mol⁻¹
+      </div>
+      <div class="footer-word">
+        <div class="footer-word__big">物理<em>求真</em>学会</div>
+        <span class="footer-word__tag">格物穷理 · 求真求新</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 物理求真学会 · 河南省实验中学</span>
+        <span>会长：王新博 <span class="dot">✦</span> 隶属求真学会</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data-fallback.js"></script>
+  <script src="assets/js/motifs.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>
