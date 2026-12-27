@@ -57,11 +57,11 @@
         </div>
         <div class="page-hero__ghost" aria-hidden="true">NOTES</div>
         <h1 class="page-hero__title">笔记馆<span class="accent">。</span></h1>
-        <p class="page-hero__lead">每一份笔记独立编号，按「关于笔记 / 原稿影像 / 原文整理」分栏阅读。可按物理方向筛选，也可以直接搜索标题、作者或关键词。</p>
+        <p class="page-hero__lead">每一份笔记独立编号，可在「原文整理 / 原稿影像」之间切换阅读；左侧目录随模式切换，底部附笔记信息。可按物理方向筛选，也可以直接搜索标题、作者或关键词。</p>
         <div class="page-hero__stats">
-          <span class="page-stat"><b>06</b> 篇笔记</span>
-          <span class="page-stat"><b>05</b> 个方向</span>
-          <span class="page-stat"><b>19</b> 页手稿原稿</span>
+          <span class="page-stat"><b data-stat="notes">06</b> 篇笔记</span>
+          <span class="page-stat"><b data-stat="categories">05</b> 个方向</span>
+          <span class="page-stat"><b data-stat="pages">19</b> 页手稿原稿</span>
         </div>
       </div>
     </section>
@@ -99,26 +99,19 @@
         <div class="notes-empty" id="notesEmpty" role="status">
           <div class="notes-empty__icon" aria-hidden="true">∅</div>
           <h3>没有找到这份笔记</h3>
-          <p>换一个关键词试试，或者回到「全部」看看现有的六份笔记。</p>
+          <p>换一个关键词试试，或者回到「全部」查看所有笔记。</p>
           <button type="button" class="btn btn--gold" id="emptyReset">重置筛选 <span class="arr">↺</span></button>
         </div>
 
         <div class="notes-load-fail" id="notesFail" role="status">
           <strong>笔记列表暂时没有加载出来</strong>
-          可以刷新页面重试，或直接打开统一展示页阅读笔记：<br>
-          <a href="note.html?note=elasticity-continuum-mechanics" style="color:var(--gold);text-decoration:underline">NO.01 弹性体力学问题</a> ·
-          <a href="note.html?note=variational-principle-relativity" style="color:var(--gold);text-decoration:underline">NO.06 变分原理、相对论作用量与一维反演</a>
+          可以刷新页面重试，或稍后再来看看。
         </div>
 
         <noscript>
           <div class="notes-load-fail is-show" style="margin-top:20px">
-            <strong>当前浏览器未启用 JavaScript，下面是全部笔记的直接链接：</strong>
-            <a href="note.html?note=elasticity-continuum-mechanics">NO.01 弹性体力学问题（晶晶）</a> ·
-            <a href="note.html?note=coaxial-skin-effect">NO.02 同轴电缆的趋肤效应与衰减常数（Zero）</a> ·
-            <a href="note.html?note=optics-phase-function">NO.03 光学——关于相位函数（Xx）</a> ·
-            <a href="note.html?note=charged-line-equipotential">NO.04 均匀带电直线的电势与共焦椭圆等势线（Xx）</a> ·
-            <a href="note.html?note=boltzmann-entropy-chemical-equilibrium">NO.05 玻尔兹曼熵的统计推导、理想气体热力学量与化学平衡（杨双赫）</a> ·
-            <a href="note.html?note=variational-principle-relativity">NO.06 电磁场变分原理、相对论作用量与一维运动的反演问题（王新博）</a>
+            <strong>当前浏览器未启用 JavaScript，无法加载笔记列表。</strong>
+            请启用 JavaScript 后刷新页面，或返回 <a href="index.html">首页</a>。
           </div>
         </noscript>
       </div>

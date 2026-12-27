@@ -24,6 +24,25 @@
   }
   window.PS_loadManifest = loadManifest;
 
+  function applyStats(manifest) {
+    var nodes = document.querySelectorAll('[data-stat]');
+    if (!nodes.length) return;
+    var notes = (manifest && manifest.notes) || [];
+    var cats = {};
+    var pages = 0;
+    notes.forEach(function (n) {
+      if (n.category && n.category !== '未分类') cats[n.category] = true;
+      pages += Number(n.pages) || (n.images ? n.images.length : 0);
+    });
+    var values = { notes: notes.length, categories: Object.keys(cats).length, pages: pages };
+    Array.prototype.forEach.call(nodes, function (el) {
+      var key = el.getAttribute('data-stat');
+      if (!Object.prototype.hasOwnProperty.call(values, key)) return;
+      var v = values[key];
+      el.textContent = (v < 10 ? '0' : '') + v;
+    });
+  }
+
   function catInfo(manifest, name) {
     var list = (manifest && manifest.categories) || [];
     for (var i = 0; i < list.length; i++) {
@@ -77,12 +96,13 @@
       var tile =
         '<a class="browse-tile reveal" href="notes.html">' +
           '<div><span class="browse-tile__label">ALL NOTES / 笔记馆</span>' +
-          '<h3>还有 ' + rest + ' 份笔记，等你来翻。</h3>' +
+          '<h3>' + (rest > 0 ? '还有 ' + rest + ' 份笔记，等你来翻。' : '笔记馆持续更新，等你来翻。') + '</h3>' +
           '<p>按方向筛选，或直接搜索你好奇的关键词。</p>' +
           '<div class="browse-tile__cats">' + cats + '</div></div>' +
           '<span class="browse-tile__foot">查看全部 ' + notes.length + ' 篇笔记 ↗</span>' +
         '</a>';
       featuredGrid.innerHTML = featured.map(function (n) { return noteCardHTML(n, manifest); }).join('') + tile;
+      applyStats(manifest);
       if (window.PS_observeReveal) window.PS_observeReveal(featuredGrid);
     }).catch(function () {
       featuredGrid.innerHTML = '<div class="notes-load-fail is-show"><strong>笔记列表暂时没有加载出来</strong>可以刷新重试，或直接打开 <a href="notes.html" style="color:var(--gold);text-decoration:underline">笔记馆</a>。</div>';
@@ -221,6 +241,7 @@
     if (validCats.indexOf(state.cat) === -1) state.cat = '全部';
     if (skeleton) skeleton.remove();
     if (failBox) failBox.classList.remove('is-show');
+    applyStats(data);
     render();
   }).catch(function () {
     if (skeleton) skeleton.remove();
