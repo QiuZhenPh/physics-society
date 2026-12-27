@@ -224,6 +224,20 @@
       ],
       "hasIntro": true,
       "hasMarkdown": true
+    },
+    {
+      "slug": "action-check-note",
+      "title": "action-check-note",
+      "author": "待补充",
+      "category": "未分类",
+      "pages": 1,
+      "images": [
+        "images/01.jpg"
+      ],
+      "hasIntro": false,
+      "hasMarkdown": false,
+      "featured": false,
+      "no": "07"
     }
   ]
 }
